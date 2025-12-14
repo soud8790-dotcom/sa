@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>شرح المقطع - موقعي التجريبي</title>
+  <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+  <header>
+    <nav class="main-nav">
+      <ul>
+        <li><a href="index.html" data-link>الرئيسية</a></li>
+        <li><a href="video.html" data-link aria-current="page">الفيديو</a></li>
+        <li><a href="student.html" data-link>معلومات الطالب</a></li>
+      </ul>
+      <!-- زر تبديل الألوان محذوف -->
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h2>شرح المقطع</h2>
+      <p>أدناه المقطع المشار إليه مع شرح مختصر.</p>
+
+      <div class="cica-wrap">
+        <div class="youtube-embed" aria-label="فيديو YouTube">
+          <iframe id="youtube-iframe" width="560" height="315"
+            src="https://www.youtube.com/embed/qs1LMKWVAXE?si=Wsc2q6KRBOaYdDnZ"
+            title="YouTube video player"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+        </div>
+
+        <p><a href="https://youtu.be/qs1LMKWVAXE" target="_blank" rel="noopener">مشاهدة المقطع على YouTube</a></p>
+
+        <p id="iframe-fallback" style="display:none;color:#b00;">
+          فشل تضمين الفيديو — <a id="fallback-link" href="https://youtu.be/qs1LMKWVAXE" target="_blank" rel="noopener">افتح المقطع على YouTube</a>
+        </p>
+      </div>
+
+      <!-- تم إزالة بطاقة معلومات الطالب ومن ثم أي نص شخصي -->
+    </section>
+  </main>
+
+  <!-- تم إزالة الفوتر النصي "© 2025 موقعي" -->
+  <script>
+    (function(){
+      var iframe = document.getElementById('youtube-iframe');
+      var fallback = document.getElementById('iframe-fallback');
+      var loaded = false;
+      if (!iframe) return;
+      iframe.addEventListener('load', function(){ loaded = true; });
+      setTimeout(function(){ if (!loaded) fallback.style.display = 'block'; }, 7000);
+    })();
+  </script>
+</body>
+</html>
